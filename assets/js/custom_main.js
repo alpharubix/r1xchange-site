@@ -93,7 +93,7 @@ var menuItems = [
     Selected: '',
     PlanOfAction: '#clients',
     Enable: defaultEnableValue,
-    Visible: defaultVisibleValue,
+    Visible: false,
     MoreMenuDet: {},
     class_menu: '',
     id: '',
@@ -204,6 +204,8 @@ function createSubmenu(submenuItems) {
 
 function generateMenu(menuData, parentElement) {
   for (var i = 0; i < menuData.length; i++) {
+    if (!menuData[i].Visible) continue
+
     var menuItem = createMenuItem(menuData[i])
     parentElement.appendChild(menuItem)
 
